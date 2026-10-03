@@ -37,6 +37,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'custom_auth',
+    'info',
+    'news',
+    'forum',
+    'ediary',
+    'events',
+    'vote',
+    'survey',
+    'announcements',
+    'materials',
+    'portfolio',
+    'gallery',
 ]
 
 MIDDLEWARE = [
