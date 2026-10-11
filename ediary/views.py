@@ -1,3 +1,77 @@
-from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import Avg, Count
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from .forms import GradeForm
+from .models import Grade, Student, Subject
 
-# Create your views here.
+
+class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_staff
+
+
+class SubjectListView(LoginRequiredMixin, ListView):
+    model = Subject
+    template_name = 'journal/subject_list.html'
+
+    def get_queryset(self):
+        return Subject.objects.annotate(
+            grades_count=Count('grades'),
+            avg_value=Avg('grades__value'),
+        )
+
+
+class GradeListView(LoginRequiredMixin, ListView):
+    model = Grade
+    template_name = 'journal/grade_list.html'
+    paginate_by = 30
+
+    def get_queryset(self):
+        self.subject = get_object_or_404(Subject, pk=self.kwargs['subject_id'])
+        qs = Grade.objects.filter(subject=self.subject).select_related('student', 'subject')
+        g = self.request.GET
+        if g.get('student'):
+            qs = qs.filter(student_id=g['student'])
+        if g.get('school_class'):
+            qs = qs.filter(student__school_class=g['school_class'])
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['subject'] = self.subject
+        ctx['students'] = Student.objects.all()
+        ctx['classes'] = Student.objects.values_list('school_class', flat=True).distinct().order_by('school_class')
+        ctx['params'] = {k: v for k, v in self.request.GET.items() if k != 'page'}
+        return ctx
+
+
+class GradeCreateView(AdminOnlyMixin, CreateView):
+    model = Grade
+    form_class = GradeForm
+    template_name = 'journal/grade_form.html'
+
+    def get_initial(self):
+        
+        return {'subject': self.request.GET.get('subject')}
+
+    def get_success_url(self):
+        return reverse('grade_list', args=[self.object.subject_id])
+
+
+class GradeUpdateView(AdminOnlyMixin, UpdateView):
+    model = Grade
+    form_class = GradeForm
+    template_name = 'journal/grade_form.html'
+
+    def get_success_url(self):
+        return reverse('grade_list', args=[self.object.subject_id])
+
+
+class GradeDeleteView(AdminOnlyMixin, DeleteView):
+    model = Grade
+    template_name = 'journal/grade_confirm_delete.html'
+
+    def get_success_url(self):
+        return reverse('grade_list', args=[self.object.subject_id])
