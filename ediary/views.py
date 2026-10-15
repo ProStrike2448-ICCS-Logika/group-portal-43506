@@ -3,13 +3,17 @@ from django.db.models import Avg, Count
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
-from .forms import GradeForm
-from .models import Grade, Student, Subject
-
+from .forms import GradeForm, TeacherForm
+from .models import Grade, Student, Subject, teacher, accessLevel
+from django.core.exceptions import PermissionDenied
 
 class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
-        return self.request.user.is_staff
+        return self.request.user.is_staff or self.request.user.is_superuser
+    def handle_no_permission(self):
+        if self.request.user.is_authenticated:
+            raise PermissionDenied("У вас нет прав для просмотра этой страницы.")
+        return super().handle_no_permission()
 
 
 class SubjectListView(LoginRequiredMixin, ListView):
@@ -75,3 +79,75 @@ class GradeDeleteView(AdminOnlyMixin, DeleteView):
 
     def get_success_url(self):
         return reverse('grade_list', args=[self.object.subject_id])
+    
+    
+class StudentListView(LoginRequiredMixin, ListView):
+    model = Student
+    template_name = 'journal/student_list.html'
+    paginate_by = 30
+
+    def get_queryset(self):
+        qs = Student.objects.all()
+        g = self.request.GET
+        if g.get('school_class'):
+            qs = qs.filter(school_class=g['school_class'])
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['classes'] = Student.objects.values_list('school_class', flat=True).distinct().order_by('school_class')
+        ctx['params'] = {k: v for k, v in self.request.GET.items() if k != 'page'}
+        return ctx
+    def get_access_level(self):
+        if self.request.user.is_authenticated:
+            if self.request.user.is_superuser:
+                return accessLevel.ADMIN
+            elif hasattr(self.request.user, 'teacher'):
+                return accessLevel.TEACHER
+            else:
+                return accessLevel.STUDENT
+        return None
+class TeacherListView(LoginRequiredMixin, ListView):
+    model = teacher
+    form_class = TeacherForm
+    template_name = 'journal/teacher_list.html'
+    paginate_by = 30
+    
+    def get_queryset(self):
+        qs = teacher.objects.all()
+        g = self.request.GET
+        if g.get('subject'):
+            qs = qs.filter(subject=g['subject'])
+        return qs
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['subjects'] = Subject.objects.all()
+        ctx['params'] = {k: v for k, v in self.request.GET.items() if k != 'page'}
+        return ctx
+    
+    def get_access_level(self):
+        if self.request.user.is_authenticated:
+            if self.request.user.is_superuser:
+                return accessLevel.ADMIN
+            elif hasattr(self.request.user, 'teacher'):
+                return accessLevel.TEACHER
+            else:
+                return accessLevel.STUDENT
+        return None
+
+        
+    
+class StudentDetailView(LoginRequiredMixin, ListView):
+    model = Grade
+    template_name = 'journal/student_detail.html'
+    paginate_by = 30
+
+    def get_queryset(self):
+        self.student = get_object_or_404(Student, pk=self.kwargs['student_id'])
+        return Grade.objects.filter(student=self.student).select_related('subject')
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['student'] = self.student
+        return ctx
+    
