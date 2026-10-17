@@ -28,5 +28,20 @@ class AnnouncementDeleteView(AdminRequiredMixin, DeleteView):
     success_url = reverse_lazy('announcement_list')
     
     
-
+class AnnouncementDetailView(ListView):
+    model = Announcement
+    template_name = 'announcements/announcement_detail.html'
+    context_object_name = 'announcement'
+    
+    def get_queryset(self):
+        return Announcement.objects.filter(id=self.kwargs['pk'])
+    
+class AnnouncementUpdateView(AdminRequiredMixin, CreateView):
+    model = Announcement
+    fields = ['title', 'content']
+    template_name = 'announcements/announcement_form.html'
+    success_url = reverse_lazy('announcement_list')
+    
+    context_object_name = 'announcement'
+    
 
