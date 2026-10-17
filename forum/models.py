@@ -22,7 +22,7 @@ class Post(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     
     class Meta:
-            ordering = ["-created_at"]
+        ordering = ["created_at"]
     
     def __str__(self):
         return self.title
@@ -40,4 +40,4 @@ class Comment(models.Model):
         ordering = ["created_at"]
 
     def __str__(self):
-        return self.content
+        return self.content[:50]  # Поверне перші 50 символів коментаря
