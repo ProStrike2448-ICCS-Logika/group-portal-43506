@@ -12,7 +12,7 @@ class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
         return self.request.user.is_staff or self.request.user.is_superuser
     def handle_no_permission(self):
         if self.request.user.is_authenticated:
-            raise PermissionDenied("У вас нет прав для просмотра этой страницы.")
+            raise PermissionDenied("У вас немає прав для доступу до цієї сторінки.")
         return super().handle_no_permission()
 
 

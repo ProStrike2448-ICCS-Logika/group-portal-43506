@@ -4,7 +4,7 @@ class Subject(models.Model):
     name = models.CharField('Предмет', max_length=100, unique=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = 'Предмет', 'Предметы'
+        verbose_name, verbose_name_plural = 'Предмет', 'Предмети'
         ordering = ['name']
 
     def __str__(self):
@@ -12,9 +12,9 @@ class Subject(models.Model):
 
 class AccessLevel(models.TextChoices):
     
-    ADMIN = 'admin', 'Администратор'
-    TEACHER = 'teacher', 'Учитель'
-    STUDENT = 'student', 'Ученик'
+    ADMIN = 'admin', 'Адміністратор'
+    TEACHER = 'teacher', 'Вчитель'
+    STUDENT = 'student', 'Учень'
     
     
     
