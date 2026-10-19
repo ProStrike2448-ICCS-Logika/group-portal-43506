@@ -1,0 +1,9 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>{{ announcement.title }}</h1>
+    <p>{{ announcement.content }}</p>
+    <p>Опубліковано: {{ announcement.created_at }}</p>
+    <p>Оновлено: {{ announcement.updated_at }}</p>
+{% endblock %}

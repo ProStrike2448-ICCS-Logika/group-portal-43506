@@ -39,7 +39,7 @@ class AnnouncementDetailView(ListView):
 class AnnouncementUpdateView(AdminRequiredMixin, CreateView):
     model = Announcement
     fields = ['title', 'content']
-    template_name = 'announcements/announcement_form.html'
+    template_name = 'announcements/announcement_form_update.html'
     success_url = reverse_lazy('announcement_list')
     
     context_object_name = 'announcement'

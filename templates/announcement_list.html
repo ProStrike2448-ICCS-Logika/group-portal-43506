@@ -1,0 +1,15 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Оголошення</h1>
+    
+    <ul>
+    {% for announcement in page_obj %}
+        <li>
+            <span>{{ announcement.title }}</span>
+            <p>{{ announcement.content }}</p>
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock %}
