@@ -1,0 +1,12 @@
+{% extends "../base.html" %}
+{% load static %}
+<!-- delete grade-->
+
+{% block content %}
+    <h1>Видалити оцінку</h1>
+    <p>Чи ви впевнені, що хочете видалити оцінку для {{ grade.student }}: {{ grade.value }} ({{ grade.date }})?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Підтвердити видалення</button>
+    </form>
+{% endblock %}

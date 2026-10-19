@@ -1,0 +1,26 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Оцінки для {{ subject.name }}:</h1>
+    
+    <ul>
+    {% for grade in page_obj %}
+        <li>
+            <span>{{ grade.student }}: {{ grade.value }} ({{ grade.date }})</span>
+            
+            <!-- Кнопка Редактировать -->
+            <a href="{% url 'grade_update' grade.pk %}" class="btn btn-sm btn-outline-primary">
+                Редагувати
+            </a>
+            
+            <!-- Кнопка Удалить -->
+            <a href="{% url 'grade_delete' grade.pk %}" class="btn btn-sm btn-outline-danger">
+                Видалити
+            </a>
+        </li>
+    {% empty %}
+        <li>Оцінок поки немає.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

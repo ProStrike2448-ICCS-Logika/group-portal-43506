@@ -9,6 +9,8 @@ class Subject(models.Model):
 
     def __str__(self):
         return self.name
+    
+    
 
 class AccessLevel(models.TextChoices):
     
@@ -22,7 +24,7 @@ class AccessLevel(models.TextChoices):
 class Student(models.Model):
     full_name = models.CharField('ПІБ учня', max_length=150)
     school_class = models.CharField('Клас', max_length=10)
-
+    
     class Meta:
         verbose_name, verbose_name_plural = 'Учень', 'Учні'
         ordering = ['school_class', 'full_name']

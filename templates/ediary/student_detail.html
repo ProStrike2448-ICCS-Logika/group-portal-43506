@@ -1,0 +1,14 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Деталі учня</h1>
+    <p>Ім'я: {{ student.full_name }}</p>
+    <p>Клас: {{ student.school_class }}</p>
+    <p>Оцінки:</p>
+    <ul>
+    {% for grade in student.grades.all %}
+        <li>{{ grade.subject.name }}: {{ grade.value }}</li>
+    {% endfor %}
+    </ul>
+{% endblock %}

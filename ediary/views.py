@@ -4,9 +4,9 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from .forms import GradeForm, TeacherForm
-from .models import Grade, Student, Subject, teacher, accessLevel
+from .models import Grade, Student, Subject, teacher
 from django.core.exceptions import PermissionDenied
-
+from .models import AccessLevel as accessLevel
 class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
         return self.request.user.is_staff or self.request.user.is_superuser
@@ -16,20 +16,40 @@ class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
         return super().handle_no_permission()
 
 
-class SubjectListView(LoginRequiredMixin, ListView):
+class SubjectListView(LoginRequiredMixin, ListView): #✅
     model = Subject
-    template_name = 'journal/subject_list.html'
+    name = 'subject_list'
+    template_name = 'ediary/subject_list.html'
 
     def get_queryset(self):
         return Subject.objects.annotate(
             grades_count=Count('grades'),
             avg_value=Avg('grades__value'),
         )
+    
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['subjects'] = self.get_queryset()
+        return ctx
 
-
-class GradeListView(LoginRequiredMixin, ListView):
+class SubjectDetailView(LoginRequiredMixin, ListView): #✅
     model = Grade
-    template_name = 'journal/grade_list.html'
+    template_name = 'ediary/subject_detail.html'
+    paginate_by = 30
+
+    def get_queryset(self):
+        self.subject = get_object_or_404(Subject, pk=self.kwargs['subject_id'])
+        return Grade.objects.filter(subject=self.subject).select_related('student', 'subject')
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['subject'] = self.subject
+        return ctx
+    
+    
+class GradeListView(LoginRequiredMixin, ListView): #✅
+    model = Grade
+    template_name = 'ediary/grade_list.html'
     paginate_by = 30
 
     def get_queryset(self):
@@ -51,10 +71,10 @@ class GradeListView(LoginRequiredMixin, ListView):
         return ctx
 
 
-class GradeCreateView(AdminOnlyMixin, CreateView):
+class GradeCreateView(AdminOnlyMixin, CreateView): #✅
     model = Grade
     form_class = GradeForm
-    template_name = 'journal/grade_form.html'
+    template_name = 'ediary/grade_add_form.html'
 
     def get_initial(self):
         
@@ -64,18 +84,18 @@ class GradeCreateView(AdminOnlyMixin, CreateView):
         return reverse('grade_list', args=[self.object.subject_id])
 
 
-class GradeUpdateView(AdminOnlyMixin, UpdateView):
+class GradeUpdateView(AdminOnlyMixin, UpdateView): #✅
     model = Grade
     form_class = GradeForm
-    template_name = 'journal/grade_form.html'
+    template_name = 'ediary/grade_update.html'
 
     def get_success_url(self):
         return reverse('grade_list', args=[self.object.subject_id])
 
 
-class GradeDeleteView(AdminOnlyMixin, DeleteView):
+class GradeDeleteView(AdminOnlyMixin, DeleteView): #✅
     model = Grade
-    template_name = 'journal/grade_confirm_delete.html'
+    template_name = 'ediary/grade_delete.html'
 
     def get_success_url(self):
         return reverse('grade_list', args=[self.object.subject_id])
@@ -83,7 +103,7 @@ class GradeDeleteView(AdminOnlyMixin, DeleteView):
     
 class StudentListView(LoginRequiredMixin, ListView):
     model = Student
-    template_name = 'journal/student_list.html'
+    template_name = 'ediary/student_list.html'
     paginate_by = 30
 
     def get_queryset(self):
@@ -110,7 +130,7 @@ class StudentListView(LoginRequiredMixin, ListView):
 class TeacherListView(LoginRequiredMixin, ListView):
     model = teacher
     form_class = TeacherForm
-    template_name = 'journal/teacher_list.html'
+    template_name = 'ediary/teacher_list.html'
     paginate_by = 30
     
     def get_queryset(self):
@@ -139,11 +159,11 @@ class TeacherListView(LoginRequiredMixin, ListView):
     
 class StudentDetailView(LoginRequiredMixin, ListView):
     model = Grade
-    template_name = 'journal/student_detail.html'
+    template_name = 'ediary/student_detail.html'
     paginate_by = 30
-
+    
     def get_queryset(self):
-        self.student = get_object_or_404(Student, pk=self.kwargs['student_id'])
+        self.student = get_object_or_404(Student, pk=self.kwargs['pk'])
         return Grade.objects.filter(student=self.student).select_related('subject')
 
     def get_context_data(self, **kwargs):

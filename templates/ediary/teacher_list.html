@@ -1,0 +1,11 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Teachers</h1>
+    <ul>
+    {% for teacher in page_obj %}
+        <li>{{ teacher.full_name }}</li>
+    {% endfor %}
+    </ul>
+{% endblock %}
