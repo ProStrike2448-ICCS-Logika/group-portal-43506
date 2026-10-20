@@ -5,9 +5,9 @@
     <h1>Оголошення</h1>
     
     <ul>
-    {% for announcement in page_obj %}
+    {% for announcement in announcements %}
         <li>
-            <span>{{ announcement.title }}</span>
+            <span><h2>{{ announcement.title }}</h2></span>
             <p>{{ announcement.content }}</p>
         </li>
     {% endfor %}
