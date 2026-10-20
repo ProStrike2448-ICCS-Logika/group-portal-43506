@@ -6,6 +6,8 @@
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Оновити оцінку</button>
+        <button class="btn-solid theme-inverse px-6" type="submit">Оновити оцінку</button>
     </form>
 {% endblock %}
+
+

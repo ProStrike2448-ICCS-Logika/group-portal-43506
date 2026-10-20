@@ -1,11 +1,29 @@
 {% extends "../base.html" %}
-{% load static %}
 
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
 {% block content %}
-    <h1>Додати оцінку</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Додати оцінку</button>
-    </form>
+    
+    <div class="django-form-container">
+        <h1>Додати оцінку</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn-solid theme-inverse px-6" type="submit">Додати оцінку</button>
+        </form>
+
+
+        <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.default.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+        <script>
+        document.querySelectorAll('.django-form-container select').forEach(function (el) {
+            new TomSelect(el, {
+                allowEmptyOption: true,
+                maxOptions: null,
+                controlInput: null   // прибрати пошук; для довгих списків учнів видаліть цей рядок
+            });
+        });
+</script>
+    </div>
 {% endblock %}
+
