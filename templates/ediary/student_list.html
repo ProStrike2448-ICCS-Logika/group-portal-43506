@@ -7,8 +7,9 @@
     <ul>
     {% for student in page_obj %}
         <li>
-            <span>{{ student.full_name }} ({{ student.school_class }})</span>
+            <span><a href="{% url 'student_detail' student.pk %}">{{ student.full_name }} ({{ student.school_class }})</a></span>
         </li>
+        
     {% endfor %}
     </ul>
 {% endblock %}

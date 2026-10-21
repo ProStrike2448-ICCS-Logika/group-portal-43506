@@ -1,0 +1,13 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <h1>Видалити вчителя</h1>
+    <div class="django-form-container">
+        <p style="color: black;">Ви впевнені, що хочете видалити вчителя "<strong>{{ object }}</strong>"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-solid theme-inverse px-6">Видалити</button>
+        </form>
+    </div>
+{% endblock %}

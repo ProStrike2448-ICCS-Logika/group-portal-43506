@@ -11,4 +11,12 @@
         <li>{{ grade.subject.name }}: {{ grade.value }}</li>
     {% endfor %}
     </ul>
+    <!-- Кнопка Редактировать -->
+    <a href="{% url 'student_update' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+        Редагувати  
+    </a>
+    <!-- Кнопка Удалить -->
+    <a href="{% url 'student_delete' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+        Видалити    
+    </a>
 {% endblock %}

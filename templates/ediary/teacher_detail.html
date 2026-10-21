@@ -1,0 +1,17 @@
+{% extends "../base.html" %}
+{% load static %}
+
+{% block content %}
+    <h1>Інформація про вчителя</h1>
+    <div class="django-form-container">
+        <div class="teacher-info" style="color: black;">
+            <h2>{{ teacher.full_name }}</h2>
+            <p><strong>Предмет:</strong> {{ teacher.subject|default:"Не вказано" }}</p>
+            
+        </div>
+        <div class="actions">
+            <a href="{% url 'teacher_update' teacher.pk %}" class="btn-solid theme-inverse px-6">Редагувати</a>
+            <a href="{% url 'teacher_delete' teacher.pk %}" class="btn-solid theme-inverse px-6">Видалити</a>
+        </div>
+    </div>
+{% endblock %}

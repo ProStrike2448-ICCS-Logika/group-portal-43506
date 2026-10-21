@@ -46,6 +46,29 @@ class SubjectDetailView(LoginRequiredMixin, ListView): #✅
         ctx['subject'] = self.subject
         return ctx
     
+class SubjectCreateView(AdminOnlyMixin, CreateView): 
+    model = Subject
+    fields = ['name']
+    template_name = 'ediary/subject_add_form.html'
+
+    def get_success_url(self):
+        return reverse('subject_list')
+    
+class SubjectUpdateView(AdminOnlyMixin, UpdateView): 
+    model = Subject
+    fields = ['name']
+    template_name = 'ediary/subject_update_form.html'
+
+    def get_success_url(self):
+        return reverse('subject_list')
+    
+class SubjectDeleteView(AdminOnlyMixin, DeleteView): 
+    model = Subject
+    template_name = 'ediary/subject_delete.html'
+
+    def get_success_url(self):
+        return reverse('subject_list')
+    
     
 class GradeListView(LoginRequiredMixin, ListView): #✅
     model = Grade
@@ -100,8 +123,21 @@ class GradeDeleteView(AdminOnlyMixin, DeleteView): #✅
     def get_success_url(self):
         return reverse('grade_list', args=[self.object.subject_id])
     
+class GradeDetailView(LoginRequiredMixin, ListView):
+    model = Grade
+    template_name = 'ediary/grade_detail.html'
+    paginate_by = 30
+
+    def get_queryset(self):
+        self.student = get_object_or_404(Student, pk=self.kwargs['pk'])
+        return Grade.objects.filter(student=self.student).select_related('subject')
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['student'] = self.student
+        return ctx
     
-class StudentListView(LoginRequiredMixin, ListView):
+class StudentListView(LoginRequiredMixin, ListView): #✅
     model = Student
     template_name = 'ediary/student_list.html'
     paginate_by = 30
@@ -127,7 +163,46 @@ class StudentListView(LoginRequiredMixin, ListView):
             else:
                 return accessLevel.STUDENT
         return None
-class TeacherListView(LoginRequiredMixin, ListView):
+    
+    
+class StudentDetailView(LoginRequiredMixin, ListView): #✅
+    model = Grade
+    template_name = 'ediary/student_detail.html'
+    paginate_by = 30
+    
+    def get_queryset(self):
+        self.student = get_object_or_404(Student, pk=self.kwargs['pk'])
+        return Grade.objects.filter(student=self.student).select_related('subject')
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['student'] = self.student
+        return ctx
+    
+    
+class StudentCreateView(AdminOnlyMixin, CreateView):
+    model = Student
+    fields = ['full_name', 'school_class']
+    template_name = 'ediary/student_add_form.html'
+
+    def get_success_url(self):
+        return reverse('student_list')
+    
+class StudentUpdateView(AdminOnlyMixin, UpdateView):
+    model = Student
+    fields = ['full_name', 'school_class']
+    template_name = 'ediary/student_update_form.html'
+
+    def get_success_url(self):
+        return reverse('student_list')
+    
+class StudentDeleteView(AdminOnlyMixin, DeleteView):
+    model = Student
+    template_name = 'ediary/student_delete.html'
+
+    def get_success_url(self):
+        return reverse('student_list')
+class TeacherListView(LoginRequiredMixin, ListView): # ✅
     model = teacher
     form_class = TeacherForm
     template_name = 'ediary/teacher_list.html'
@@ -157,17 +232,42 @@ class TeacherListView(LoginRequiredMixin, ListView):
 
         
     
-class StudentDetailView(LoginRequiredMixin, ListView):
+
+    
+class TeacherCreateView(AdminOnlyMixin, CreateView):
+    model = teacher
+    form_class = TeacherForm
+    template_name = 'ediary/teacher_add_form.html'
+
+    def get_success_url(self):
+        return reverse('teacher_list')
+
+
+class TeacherUpdateView(AdminOnlyMixin, UpdateView):
+    model = teacher
+    form_class = TeacherForm
+    template_name = 'ediary/teacher_update_form.html'
+
+    def get_success_url(self):
+        return reverse('teacher_list')
+    
+class TeacherDeleteView(AdminOnlyMixin, DeleteView):
+    model = teacher
+    template_name = 'ediary/teacher_delete.html'
+
+    def get_success_url(self):
+        return reverse('teacher_list')
+    
+class TeacherDetailView(LoginRequiredMixin, ListView):
     model = Grade
-    template_name = 'ediary/student_detail.html'
+    template_name = 'ediary/teacher_detail.html'
     paginate_by = 30
     
     def get_queryset(self):
-        self.student = get_object_or_404(Student, pk=self.kwargs['pk'])
-        return Grade.objects.filter(student=self.student).select_related('subject')
+        self.teacher = get_object_or_404(teacher, pk=self.kwargs['pk'])
+        return Grade.objects.filter(subject=self.teacher.subject).select_related('student', 'subject')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx['student'] = self.student
+        ctx['teacher'] = self.teacher
         return ctx
-    
