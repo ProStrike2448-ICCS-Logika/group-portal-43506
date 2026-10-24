@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Матеріали{% endblock title %}
+
+{% block content %}
+<h1>Навчальні матеріали</h1>
+
+<a href="{% url 'materials:material_create' %}" class="btn btn-primary mb-3">
+    Додати матеріал
+</a>
+
+<form method="get" class="mb-3">
+    <div class="mb-3">
+        {{ filter_form.material_type.label_tag }}
+        {{ filter_form.material_type }}
+    </div>
+
+    <button type="submit" class="btn btn-secondary">
+        Фільтрувати
+    </button>
+</form>
+
+{% for material in materials %}
+    <article class="card mb-3">
+        <div class="card-body">
+            <h2 class="card-title">{{ material.title }}</h2>
+
+            {% if material.description %}
+                <p class="card-text">{{ material.description }}</p>
+            {% endif %}
+
+            <p class="text-muted">
+                Тип: {{ material.get_material_type_display }}
+            </p>
+
+            <a href="{% url 'materials:material_detail' material.pk %}"
+               class="btn btn-outline-primary">
+                Переглянути
+            </a>
+        </div>
+    </article>
+{% empty %}
+    <p>Матеріалів поки немає.</p>
+{% endfor %}
+{% endblock content %}

@@ -7,3 +7,4 @@ _MACOSX/
 .DS_Store
 
 *.zip
+db.sqlite3
