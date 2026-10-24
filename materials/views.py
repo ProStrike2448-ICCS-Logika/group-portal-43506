@@ -47,13 +47,12 @@ class MaterialCreateView(generic.CreateView):
 class MaterialUpdateView(generic.UpdateView):
     model = models.Material
     form_class = forms.MaterialForm
-    template_name = 'materials/material_form.html'
+    template_name = 'materials/material_update.html'
     success_url = reverse_lazy('materials:material_list')
 
 
 class MaterialDeleteView(generic.DeleteView):
     model = models.Material
     context_object_name = 'material'
-    template_name = 'materials/material_confirm_delete.html'
+    template_name = 'materials/material_delete.html'
     success_url = reverse_lazy('materials:material_list')
-    

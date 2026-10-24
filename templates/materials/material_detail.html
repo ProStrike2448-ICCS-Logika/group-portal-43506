@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ material.title }}{% endblock title %}
+
+{% block content %}
+<h1>{{ material.title }}</h1>
+
+{% if material.description %}
+    <p>{{ material.description }}</p>
+{% endif %}
+
+<p>
+    <strong>Тип матеріалу:</strong>
+    {{ material.get_material_type_display }}
+</p>
+
+{% if material.file %}
+    <p>
+        <a href="{{ material.file.url }}" class="btn btn-primary">
+            Завантажити файл
+        </a>
+    </p>
+{% endif %}
+
+{% if material.url %}
+    <p>
+        <a href="{{ material.url }}" target="_blank"
+           rel="noopener noreferrer" class="btn btn-primary">
+            Відкрити посилання
+        </a>
+    </p>
+{% endif %}
+
+<p>
+    <small class="text-muted">
+        Створено: {{ material.created_at|date:"d.m.Y H:i" }}
+    </small>
+</p>
+
+<p>
+    <small class="text-muted">
+        Оновлено: {{ material.updated_at|date:"d.m.Y H:i" }}
+    </small>
+</p>
+
+<a href="{% url 'materials:material_update' material.pk %}"
+   class="btn btn-warning">
+    Редагувати
+</a>
+
+<a href="{% url 'materials:material_delete' material.pk %}"
+   class="btn btn-danger">
+    Видалити
+</a>
+
+<a href="{% url 'materials:material_list' %}"
+   class="btn btn-secondary">
+    До списку матеріалів
+</a>
+{% endblock content %}
