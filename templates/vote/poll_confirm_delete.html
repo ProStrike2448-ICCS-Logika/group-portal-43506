@@ -2,31 +2,15 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Створити голосування</title>
+    <title>Видалити голосування</title>
 </head>
 <body>
-    <p><a href="{% url 'poll_list' %}">← Назад до списку</a></p>
+    <h1>Ви впевнені, що хочете видалити голосування "{{ poll.title }}"?</h1>
 
-    <h1>Створити нове голосування</h1>
-    <form method="post">
+    <form method="post" action="{% url 'poll_delete' poll.pk %}">
         {% csrf_token %}
-        <p>
-            <label>Назва голосування:</label><br>
-            <input type="text" name="title" required style="width: 300px;">
-        </p>
-        <p>
-            <label>Опис:</label><br>
-            <textarea name="description" rows="4" style="width: 300px;"></textarea>
-        </p>
-
-        <h3>Варіанти відповідей:</h3>
-        <p><input type="text" name="choices" required placeholder="Варіант 1" style="width: 250px;"></p>
-        <p><input type="text" name="choices" required placeholder="Варіант 2" style="width: 250px;"></p>
-        <p><input type="text" name="choices" placeholder="Варіант 3 (необов'язково)" style="width: 250px;"></p>
-        <p><input type="text" name="choices" placeholder="Варіант 4 (необов'язково)" style="width: 250px;"></p>
-
-        <br>
-        <button type="submit">Зберегти голосування</button>
+        <button type="submit" style="color: red; font-weight: bold;">Так, видалити</button>
+        <a href="{% url 'poll_detail' poll.pk %}">Скасувати</a>
     </form>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <h1>Список голосувань</h1>
 
     {% if user.is_authenticated %}
-        <p>Вітаю, {{ user.username }}! | <a href="{% url 'admin:logout' %}">Вийти</a></p>
+        <p>Вітаю, {{ user.username }}! | <a href="{% url 'logout' %}">Вийти</a></p>
 
         {% if user.is_staff %}
             <p><a href="{% url 'poll_create' %}">+ Створити нове голосування</a></p>
