@@ -1,12 +1,13 @@
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.core.exceptions import PermissionDenied
 from django.db.models import Avg, Count
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+
 from .forms import GradeForm, TeacherForm
-from .models import Grade, Student, Subject, teacher
-from django.core.exceptions import PermissionDenied
 from .models import AccessLevel as accessLevel
+from .models import Grade, Student, Subject, teacher
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 class AdminOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
         return self.request.user.is_staff or self.request.user.is_superuser
