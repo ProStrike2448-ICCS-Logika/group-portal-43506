@@ -3,9 +3,9 @@
 
 {% block content %}
     <h1>Create Announcement</h1>
-    <form method="post">
+    <form method="post" class="announcement-form">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Create Announcement</button>
+        <button class="btn-solid theme-inverse px-6" type="submit">Create Announcement</button>
     </form>
 {% endblock %}

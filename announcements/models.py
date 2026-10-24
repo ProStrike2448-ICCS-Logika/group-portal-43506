@@ -10,10 +10,12 @@ class Announcement(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+
     class Meta:
         verbose_name = "Announcement"
         verbose_name_plural = "Announcements"
         ordering = ['-created_at']
+
 
     def __str__(self):
         return self.title

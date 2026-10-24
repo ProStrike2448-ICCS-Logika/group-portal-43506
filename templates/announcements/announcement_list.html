@@ -3,12 +3,17 @@
 
 {% block content %}
     <h1>Оголошення</h1>
-    
+    <a href="{% url 'announcement_add'%}" class="btn-solid theme-inverse px-6">Додати оголошення</a>
+    <div class="announcement-body mt-4">
+            {{ announcement.content|linebreaks }}
+        </div>
     <ul>
     {% for announcement in announcements %}
         <li>
-            <span><h2>{{ announcement.title }}</h2></span>
-            <p>{{ announcement.content }}</p>
+            <span><h2><a href="{% url 'announcement_detail' announcement.id %}">
+                    {{ announcement.title }}
+                </a></h2></span>
+            
         </li>
     {% endfor %}
     </ul>
