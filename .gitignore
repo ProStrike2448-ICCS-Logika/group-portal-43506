@@ -6,7 +6,7 @@ _MACOSX/
 .db/
 
 .DS_Store
-.db
+db.sqlite3
 
 *.zip
 *.db
