@@ -3,7 +3,10 @@ __pycache__/
 _MACOSX/
 .vscode/
 .idea/
+.db/
 
 .DS_Store
+.db
 
 *.zip
+*.db
