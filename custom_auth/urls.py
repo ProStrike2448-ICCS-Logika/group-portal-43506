@@ -1,7 +1,19 @@
 from django.urls import path
+<<<<<<< HEAD
 
 from . import views
 
 urlpatterns = [
 
+=======
+from . import views
+
+app_name = 'custom_auth'
+
+urlpatterns = [
+    path('register/', views.register_view, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('profile/', views.profile_view, name='profile'),
+>>>>>>> main
 ]
