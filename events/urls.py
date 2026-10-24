@@ -1,11 +1,4 @@
 from django.urls import path
-<<<<<<< HEAD
-
-from . import views
-
-urlpatterns = [
-
-=======
 from . import views
 
 app_name = 'events'
@@ -16,5 +9,4 @@ urlpatterns = [
     path('<int:pk>/', views.event_detail, name='detail'),
     path('<int:pk>/edit/', views.event_update, name='update'),
     path('<int:pk>/delete/', views.event_delete, name='delete'),
->>>>>>> main
 ]

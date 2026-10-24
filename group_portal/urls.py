@@ -25,7 +25,7 @@ urlpatterns = [
     path('', include("mainpage.urls")),
     path('announcements/', include("announcements.urls")),
     path('ediary/', include("ediary.urls")),
-    path('events/', include("events.urls")),
+   # path('events/', include("events.urls")),
     path('forum/', include("forum.urls")),
     path('gallery/', include("gallery.urls")),
     path('info/', include("info.urls")),
