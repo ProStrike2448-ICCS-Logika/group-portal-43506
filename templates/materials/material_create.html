@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+
+{% block title %}Додати матеріал{% endblock title %}
+
+{% block content %}
+<h1>Додати навчальний матеріал</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        Додати матеріал
+    </button>
+
+    <a href="{% url 'materials:material_list' %}"
+       class="btn btn-secondary">
+        Скасувати
+    </a>
+</form>
+{% endblock content %}

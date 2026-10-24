@@ -37,7 +37,7 @@ class MaterialDetailView(generic.DetailView):
 class MaterialCreateView(generic.CreateView):
     model = models.Material
     form_class = forms.MaterialForm
-    template_name = 'materials/material_form.html'
+    template_name = 'materials/material_create.html'
     success_url = reverse_lazy('materials:material_list')
 
     def form_valid(self, form: forms.MaterialForm):
@@ -56,3 +56,4 @@ class MaterialDeleteView(generic.DeleteView):
     context_object_name = 'material'
     template_name = 'materials/material_confirm_delete.html'
     success_url = reverse_lazy('materials:material_list')
+    
