@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Видалення допису{% endblock %}
+
+{% block content %}
+<div class='container mt-4'>
+    <h1 class='mb-4'>Видалити допис</h1>
+
+    <div class='card'>
+        <div class='card-body'>
+            <p>
+                Ти впевнений, що хочеш видалити допис
+                <strong>{{ post.title }}</strong>?
+            </p>
+
+            <p class='text-danger'>
+                Увага! Усі коментарі та відповіді до цього допису
+                також будуть видалені.
+            </p>
+
+            <form method='post'>
+                {% csrf_token %}
+
+                <button type='submit' class='btn btn-danger'>
+                    Підтвердити видалення
+                </button>
+
+                <a href='{% url "forum:post_detail" post.pk %}'
+                   class='btn btn-secondary'>
+                    Скасувати
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

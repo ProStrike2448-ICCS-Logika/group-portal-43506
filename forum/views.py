@@ -41,13 +41,6 @@ class ThreadDeleteView(generic.DeleteView):
 
 
 #Post Views
-class PostListView(generic.ListView):
-    model = Post
-    template_name = 'forum/post_list.html'
-    context_object_name = 'posts'
-    paginate_by = 10
-
-
 class PostDetailView(generic.DetailView):
     model = Post
     template_name = 'forum/post_detail.html'

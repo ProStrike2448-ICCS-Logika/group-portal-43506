@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Видалення коментаря{% endblock %}
+
+{% block content %}
+<div class='container mt-4'>
+    <h1 class='mb-4'>Видалити коментар</h1>
+
+    <div class='card'>
+        <div class='card-body'>
+            <p>Ти впевнений, що хочеш видалити цей коментар?</p>
+
+            <blockquote class='blockquote'>
+                {{ comment.content }}
+            </blockquote>
+
+            <p class='text-danger'>
+                Увага! Усі відповіді на цей коментар також будуть видалені.
+            </p>
+
+            <form method='post'>
+                {% csrf_token %}
+
+                <button type='submit' class='btn btn-danger'>
+                    Підтвердити видалення
+                </button>
+
+                <a href='{% url "forum:post_detail" comment.post_id %}'
+                   class='btn btn-secondary'>
+                    Скасувати
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

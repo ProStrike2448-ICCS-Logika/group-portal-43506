@@ -15,7 +15,6 @@ urlpatterns = [
     path('threads/<int:pk>/delete/', views.ThreadDeleteView.as_view(), name='thread_delete'),
 
     # Posts
-    path('posts/', views.PostListView.as_view(), name='post_list'),
     path('threads/<int:thread_pk>/posts/create/', views.PostCreateView.as_view(), name='post_create'),
     path('posts/<int:pk>/', views.PostDetailView.as_view(), name='post_detail'),
     path('posts/<int:pk>/update/', views.PostUpdateView.as_view(), name='post_update'),
