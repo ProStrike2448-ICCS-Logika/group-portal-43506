@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-0z!8-@o=06ldd_=_1)g(1rm&&q)_%-_l=#h^l3yrr@u6(0xofc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'announcements',
     'materials',
     'portfolio',
+    'tasks',
     'gallery',
 ]
 
