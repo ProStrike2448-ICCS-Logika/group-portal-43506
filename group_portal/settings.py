@@ -150,5 +150,5 @@ MAILERS = {
     },
 }
 
-LOGIN_REDIRECT_URL = '/gallery/'
-LOGOUT_REDIRECT_URL = '/gallery/'
+# Auth
+LOGIN_URL = '/admin/login'
