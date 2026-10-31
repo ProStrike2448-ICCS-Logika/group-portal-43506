@@ -1,0 +1,189 @@
+:root {
+    --bs-body-font-family: "Balsamiq Sans", sans-serif;
+}
+
+
+
+/* ===== Контейнер форми ===== */
+.django-form-container {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.django-form-container h1 {
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    color: #1f2937;
+}
+
+/* ===== Рядки форми ===== */
+.django-form-container form p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 18px;
+}
+
+.django-form-container label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* ===== Звичайні поля вводу ===== */
+.django-form-container input[type="text"],
+.django-form-container input[type="number"],
+.django-form-container input[type="email"],
+.django-form-container input[type="date"],
+.django-form-container input[type="password"],
+.django-form-container select,
+.django-form-container textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.django-form-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.django-form-container input:focus,
+.django-form-container select:focus,
+.django-form-container textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ===== Підказки та помилки ===== */
+.django-form-container .helptext {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.django-form-container .errorlist {
+    margin: 0 0 6px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+/* ===== Tom Select: поле списку ===== */
+.django-form-container .ts-wrapper {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+}
+
+.django-form-container .ts-control {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.django-form-container .ts-control input,
+.django-form-container .ts-control .item {
+    font-size: 1rem;
+    font-family: inherit;
+    color: #111827;
+}
+
+.django-form-container .ts-wrapper.focus .ts-control {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Стрілка */
+.django-form-container .ts-wrapper.single .ts-control::after {
+    border-color: #6b7280 transparent transparent transparent;
+}
+
+.django-form-container .ts-wrapper.single.dropdown-active .ts-control::after {
+    border-color: transparent transparent #6b7280 transparent;
+}
+
+/* ===== Tom Select: розкритий список ===== */
+.django-form-container .ts-dropdown {
+    margin-top: 6px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.django-form-container .ts-dropdown .option {
+    padding: 10px 14px;
+    font-size: 1rem;
+    color: #111827;
+    cursor: pointer;
+}
+
+/* Наведення / вибір з клавіатури */
+.django-form-container .ts-dropdown .active {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+/* Обраний пункт */
+.django-form-container .ts-dropdown .option.selected {
+    font-weight: 600;
+}
+
+/* ===== Кнопка ===== */
+.django-form-container button[type="submit"] {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #6366f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.django-form-container button[type="submit"]:hover {
+    background: #4f46e5;
+}
+
+.django-form-container button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* ===== Мобільні пристрої ===== */
+@media (max-width: 520px) {
+    .django-form-container {
+        margin: 20px 12px;
+        padding: 24px 18px;
+    }
+}

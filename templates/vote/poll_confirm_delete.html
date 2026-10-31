@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Видалити голосування</title>
+</head>
+<body>
+    <h1>Ви впевнені, що хочете видалити голосування "{{ poll.title }}"?</h1>
+
+    <form method="post" action="{% url 'poll_delete' poll.pk %}">
+        {% csrf_token %}
+        <button type="submit" style="color: red; font-weight: bold;">Так, видалити</button>
+        <a href="{% url 'poll_detail' poll.pk %}">Скасувати</a>
+    </form>
+</body>
+</html>
