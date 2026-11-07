@@ -18,8 +18,8 @@
 
         <div class="mt-4">
             <a href="{% url 'announcement_list' %}" class="btn btn-secondary">← Назад до списку</a>
-            <a href="{% url 'announcement_update' announcement.id %}" class="btn btn-secondary">Обновити</a>
-            <a href="{% url 'announcement_delete' announcement.id %}" class="btn btn-secondary">Видалити</a>
+            <a href="{% url 'announcement_update' announcement.id %}" class="btn btn-green">Обновити</a>
+            <a href="{% url 'announcement_delete' announcement.id %}" class="btn btn-orange">Видалити</a>
         </div>
     </article>
 {% endblock %}

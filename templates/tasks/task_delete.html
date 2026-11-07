@@ -1,0 +1,12 @@
+{% extends "../base.html" %}
+{% block content %}
+  <div class="container">
+    <h1>Видалення завдання</h1>
+    <p>Ви впевнені, що хочете видалити завдання?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Видалити</button>
+      <a class="btn btn-secondary" href="{% url "tasks:index" %}">Назад до списку завдань</a>
+    </form>
+  </div>
+{% endblock content %}

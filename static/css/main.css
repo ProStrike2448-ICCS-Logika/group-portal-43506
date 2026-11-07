@@ -40,7 +40,7 @@
     padding: 12px;
     background: #2a2a2a;
     border: 1px solid #444;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #fff;
     font-size: 16px;
     box-sizing: border-box;
@@ -66,7 +66,7 @@
 
 .btn {
     padding: 10px 20px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 16px;
     cursor: pointer;
     text-decoration: none;
@@ -90,3 +90,47 @@
 .btn-secondary:hover {
     background-color: #5a6268;
 }
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  }
+  
+  .btn:active {
+    transform: translateY(1px);
+  }
+  
+  .btn:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.3);
+    outline-offset: 2px;
+  }
+  
+  /* Зелёная кнопка */
+  .btn-green {
+    background-color: #2e9e4f;
+    border-radius: 10px;
+    size: 10px;
+  }
+  
+  .btn-green:hover {
+    background-color: #258440;
+    box-shadow: 0 4px 12px rgba(46, 158, 79, 0.4);
+  }
+  
+  /* Оранжевая кнопка */
+  .btn-orange {
+    background-color: #f57c00;
+
+  }
+  
+  .btn-orange:hover {
+    background-color: #d96c00;
+    box-shadow: 0 4px 12px rgba(245, 124, 0, 0.4);
+  }

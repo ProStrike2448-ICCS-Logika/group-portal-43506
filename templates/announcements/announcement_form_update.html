@@ -8,7 +8,7 @@
     <form method="post" class="announcement-form">
         {% csrf_token %}
         {{ form.as_p }}
-        <button class="btn-solid theme-inverse px-6" type="submit">Update Announcement</button>
-        <a href="{% url 'announcement_list' %}" class="btn btn-secondary">Скасувати</a>
+        <button class="btn btn-green theme-inverse px-6" type="submit">Update Announcement</button>
+        <a href="{% url 'announcement_list' %}" class="btn btn-orange">Скасувати</a>
     </form>
 {% endblock %}
