@@ -1,12 +1,56 @@
 :root {
     --bs-body-font-family: "Balsamiq Sans", sans-serif;
 }
-
+p {
+    color: #000;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  }
+  
+  .btn:active {
+    transform: translateY(1px);
+  }
+  
+  .btn:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.3);
+    outline-offset: 2px;
+  }
+  
+  /* Зелёная кнопка */
+  .btn-green {
+    background-color: #2e9e4f;
+    border-radius: 8px;
+  }
+  
+  .btn-green:hover {
+    background-color: #258440;
+    box-shadow: 0 4px 12px rgba(46, 158, 79, 0.4);
+  }
+  
+  /* Оранжевая кнопка */
+  .btn-orange {
+    background-color: #f57c00;
+    border-radius: 8px;
+  }
+  
+  .btn-orange:hover {
+    background-color: #d96c00;
+    box-shadow: 0 4px 12px rgba(245, 124, 0, 0.4);
+  }
 
 
 /* ===== Контейнер форми ===== */
 .django-form-container {
-    max-width: 480px;
+    max-width: 520px;
     margin: 40px auto;
     padding: 32px;
     background: #ffffff;
@@ -66,7 +110,7 @@
 .django-form-container textarea:focus {
     outline: none;
     background: #ffffff;
-    border-color: #6366f1;
+    border-color: #fd7e14;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
@@ -165,7 +209,7 @@
     font-size: 1rem;
     font-weight: 600;
     color: #ffffff;
-    background: #6366f1;
+    background: #fd7e14;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -173,7 +217,7 @@
 }
 
 .django-form-container button[type="submit"]:hover {
-    background: #4f46e5;
+    background: #00ff00;
 }
 
 .django-form-container button[type="submit"]:active {

@@ -4,10 +4,10 @@
 {% block content %}
     <h1>{{ subject.name }}</h1>
     <p>{{ subject.description }}</p>
-    <a href="{% url 'subject_update' subject.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+    <a href="{% url 'subject_update' subject.pk %}" class="btn-green theme-inverse rounded-pill px-1 ">
         Редагувати  
     </a>
-    <a href="{% url 'subject_delete' subject.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">Видалити</a>
+    <a href="{% url 'subject_delete' subject.pk %}" class="btn-orange theme-inverse rounded-pill px-1 ">Видалити</a>
     <h2>Оцінки</h2>
     <ul>
     {% for grade in page_obj %}

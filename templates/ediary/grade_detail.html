@@ -8,7 +8,8 @@
     {% for grade in page_obj %}
         <li>
             <span>{{ grade.subject.name }}: {{ grade.value }}</span>
-            <a href="{% url 'grade_update' grade.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">Редагувати</a>
+            <a href="{% url 'grade_update' grade.pk %}" class="btn-green theme-inverse rounded-pill px-1 ">Редагувати</a>
+            <a href="{% url 'grade_delete' grade.pk %}" class="btn-orange theme-inverse rounded-pill px-1 ">Видалити</a>
         </li>
     {% endfor %}
     </ul>
