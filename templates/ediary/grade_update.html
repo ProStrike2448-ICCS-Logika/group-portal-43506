@@ -1,0 +1,18 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Редагувати оцінку</h1>
+    <div class="django-form-container">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn-solid theme-inverse px-6" type="submit">Оновити оцінку</button>
+    </form>
+
+
+        
+    </div>
+{% endblock %}
+
+

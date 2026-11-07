@@ -1,0 +1,22 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Деталі учня</h1>
+    <p>Ім'я: {{ student.full_name }}</p>
+    <p>Клас: {{ student.school_class }}</p>
+    <p>Оцінки:</p>
+    <ul>
+    {% for grade in student.grades.all %}
+        <li>{{ grade.subject.name }}: {{ grade.value }}</li>
+    {% endfor %}
+    </ul>
+    <!-- Кнопка Редактировать -->
+    <a href="{% url 'student_update' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+        Редагувати  
+    </a>
+    <!-- Кнопка Удалить -->
+    <a href="{% url 'student_delete' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+        Видалити    
+    </a>
+{% endblock %}
