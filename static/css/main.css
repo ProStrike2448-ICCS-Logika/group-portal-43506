@@ -1,7 +1,13 @@
 :root {
     --bs-body-font-family: "Balsamiq Sans", sans-serif;
+    --primary-color: #18171c;
 }
 
+/* ===== Щоб беграунд колір став новим ===== */
+
+body {
+  background-color: var(--primary-color);
+}
 
 
 /* ===== Контейнер форми ===== */
