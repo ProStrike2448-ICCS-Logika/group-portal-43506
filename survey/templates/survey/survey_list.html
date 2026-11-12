@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Surveys</title>
+</head>
+<body>
+    <h1>Available surveys</h1>
+
+    {% for survey in surveys %}
+        <div>
+            <h2>{{ survey.title }}</h2>
+            <p>{{ survey.description }}</p>
+        </div>
+    {% empty %}
+        <p>There are no available surveys yet.</p>
+    {% endfor %}
+</body>
+</html>
