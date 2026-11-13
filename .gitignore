@@ -3,11 +3,13 @@ __pycache__/
 _MACOSX/
 .vscode/
 .idea/
+.db/
 
 .DS_Store
+db.sqlite3
 
 *.zip
-db.sqlite3
 *.jpg
 *.png
 *.gif
+*.db
