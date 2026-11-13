@@ -1,0 +1,19 @@
+{% extends "../base.html" %}
+{% block title %}
+  Нова задача
+{% endblock title %}
+{% block content %}
+  <div class="container mt-3">
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="fieldWrapper row align-items-center mb-3">
+          <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label_tag }}</label>
+          <div class="col-sm-10">{{ field }}</div>
+        </div>
+      {% endfor %}
+      <button class="btn btn-success" type="submit">Зберегти</button>
+      <a class="btn btn-secondary" href="{% url "tasks:index" %}">Назад</a>
+    </form>
+  </div>
+{% endblock content %}

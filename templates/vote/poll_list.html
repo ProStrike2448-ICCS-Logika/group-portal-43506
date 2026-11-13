@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Голосування</title>
+</head>
+<body>
+    <h1>Список голосувань</h1>
+
+    {% if user.is_authenticated %}
+        <p>Вітаю, {{ user.username }}! | <a href="{% url 'logout' %}">Вийти</a></p>
+
+        {% if user.is_staff %}
+            <p><a href="{% url 'poll_create' %}">+ Створити нове голосування</a></p>
+        {% endif %}
+
+        <ul>
+            {% for poll in polls %}
+                <li>
+                    <a href="{% url 'poll_detail' poll.pk %}">{{ poll.title }}</a>
+                    <small>(Створено: {{ poll.created_at|date:"d.m.Y H:i" }})</small>
+                </li>
+            {% empty %}
+                <li>Голосувань поки немає.</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Будь ласка, <a href="{% url 'admin:login' %}">увійдіть в систему</a>, щоб переглядати та проходити голосування.</p>
+    {% endif %}
+</body>
+</html>

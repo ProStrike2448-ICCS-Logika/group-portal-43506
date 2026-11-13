@@ -1,0 +1,15 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Студенти</h1>
+    
+    <ul>
+    {% for student in page_obj %}
+        <li>
+            <span><a href="{% url 'student_detail' student.pk %}">{{ student.full_name }} ({{ student.school_class }})</a></span>
+        </li>
+        
+    {% endfor %}
+    </ul>
+{% endblock %}
