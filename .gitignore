@@ -8,3 +8,6 @@ _MACOSX/
 
 *.zip
 db.sqlite3
+*.jpg
+*.png
+*.gif
