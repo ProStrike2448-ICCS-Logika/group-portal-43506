@@ -1,0 +1,60 @@
+<div class='card mb-3'>
+    <div class='card-body'>
+        <p class='mb-2'>{{ comment.content|linebreaks }}</p>
+
+        <small class='text-muted'>
+            {{ comment.created_at|date:'d.m.Y H:i' }}
+        </small>
+
+        <div class='mt-2'>
+            <a href='{% url "forum:comment_update" comment.pk %}'
+               class='btn btn-sm btn-outline-primary'>
+                Редагувати
+            </a>
+
+            <a href='{% url "forum:comment_delete" comment.pk %}'
+               class='btn btn-sm btn-outline-danger'>
+                Видалити
+            </a>
+
+            <button class='btn btn-sm btn-outline-secondary'
+                    type='button'
+                    data-bs-toggle='collapse'
+                    data-bs-target='#reply-form-{{ comment.pk }}'>
+                Відповісти
+            </button>
+        </div>
+
+        <div class='collapse mt-3' id='reply-form-{{ comment.pk }}'>
+            <form method='post'
+                  action='{% url "forum:comment_create" comment.post_id %}'>
+                {% csrf_token %}
+
+                <input type='hidden'
+                       name='parent_id'
+                       value='{{ comment.pk }}'>
+
+                <div class='mb-2'>
+                    <textarea name='content'
+                              class='form-control'
+                              rows='3'
+                              maxlength='3000'
+                              placeholder='Напиши відповідь...'
+                              required></textarea>
+                </div>
+
+                <button type='submit' class='btn btn-sm btn-primary'>
+                    Надіслати відповідь
+                </button>
+            </form>
+        </div>
+
+        {% if comment.replies.all %}
+            <div class='ms-4 mt-3'>
+                {% for reply in comment.replies.all %}
+                    {% include 'forum/includes/comment.html' with comment=reply %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
