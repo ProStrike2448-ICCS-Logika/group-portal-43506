@@ -1,0 +1,50 @@
+body {
+  background-color: #0b132b !important;
+  color: #e0e1dd;
+}
+
+.navbar {
+  background-color: #1c2541 !important;
+}
+
+.card {
+  background-color: #1c2541 !important;
+  color: #e0e1dd;
+  border-color: #3a506b !important;
+}
+
+.text-muted {
+  color: #8d99ae !important;
+}
+
+/* Buttons - Orange */
+.btn-primary,
+.btn-success {
+  background-color: #ff7b00 !important;
+  border-color: #ff7b00 !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: #e06d00 !important;
+  border-color: #e06d00 !important;
+}
+
+/* Other Color - Green */
+.btn-secondary,
+.badge.bg-secondary {
+  background-color: #2ec4b6 !important;
+  border-color: #2ec4b6 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+  color: #2ec4b6 !important;
+  border-color: #2ec4b6 !important;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #2ec4b6 !important;
+  color: #ffffff !important;
+}
