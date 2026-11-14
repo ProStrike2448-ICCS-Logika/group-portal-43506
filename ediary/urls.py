@@ -3,8 +3,9 @@ from django.urls import path
 from . import views
 
 
-
+app_name = 'ediary'
 urlpatterns = [
+    path('', views.EDiaryRedirect.as_view(), name='index'),
     path('grades/<int:pk>/delete/', views.GradeDeleteView.as_view(), name='grade_delete'),
     path('grades/<int:pk>/detail/', views.GradeDetailView.as_view(), name='grade_detail'),
     path('grades/<int:pk>/update/', views.GradeUpdateView.as_view(), name='grade_update'),

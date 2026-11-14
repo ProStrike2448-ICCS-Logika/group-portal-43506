@@ -2,11 +2,10 @@ from django.urls import path
 
 from . import views
 
-
 app_name = 'forum'
 
-
 urlpatterns = [
+    path('', views.ForumRedirectView.as_view(), name='index'),
     # Threads
     path('threads/', views.ThreadListView.as_view(), name='thread_list'),
     path('threads/create/', views.ThreadCreateView.as_view(), name='thread_create'),

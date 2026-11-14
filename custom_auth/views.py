@@ -14,7 +14,7 @@ def register_view(request):
             user.set_password(form.cleaned_data["password"])
             user.save()
             login(request, user)
-            return redirect("profile")
+            return redirect(request.GET.get("next", "profile"))
     else:
         form = UserRegistrationForm()
     return render(request, "auth/register.html", {"form": form})
@@ -26,7 +26,7 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            return redirect("profile")
+            return redirect(request.GET.get("next", "index"))
     else:
         form = AuthenticationForm()
     return render(request, "auth/login.html", {"form": form})

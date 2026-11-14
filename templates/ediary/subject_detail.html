@@ -1,50 +1,29 @@
-{% extends '../base.html' %}
+{% extends "../base.html" %}
 {% load static %}
 
 {% block content %}
-    <h1>{{ subject.name }}</h1>
-    <p>{{ subject.description }}</p>
-    <a href="{% url 'subject_update' subject.pk %}" class="btn-green theme-inverse rounded-pill px-1 ">
-        Редагувати  
-    </a>
-    <a href="{% url 'subject_delete' subject.pk %}" class="btn-orange theme-inverse rounded-pill px-1 ">Видалити</a>
-    <h2>Оцінки</h2>
-    <ul>
+  <h1>{{ subject.name }}</h1>
+  <p>{{ subject.description }}</p>
+  <a href="{% url 'ediary:subject_update' subject.pk %}"
+     class="btn-green theme-inverse rounded-pill px-1">Редагувати</a>
+  <a href="{% url 'ediary:subject_delete' subject.pk %}"
+     class="btn-orange theme-inverse rounded-pill px-1">Видалити</a>
+  <h2>Оцінки</h2>
+  <ul>
     {% for grade in page_obj %}
-        <li>{{ grade.student }}: {{ grade.value }} ({{ grade.date }})</li>
+      <li>{{ grade.student }}: {{ grade.value }} ({{ grade.date }})</li>
     {% empty %}
-        <li>Оцінок поки немає.</li>
+      <li>Оцінок поки немає.</li>
     {% endfor %}
-    </ul>
-        <!-- Teacher of the subject -->
-    <h2>Вчителі</h2>
-    <ul>
+  </ul>
+  <!-- Teacher of the subject -->
+  <h2>Вчителі</h2>
+  <ul>
     {% for teacher in subject.teachers.all %}
-        <li>{{ teacher.full_name }}</li>
+      <li>{{ teacher.full_name }}</li>
     {% empty %}
-        <li>Вчителів поки немає.</li>
+      <li>Вчителів поки немає.</li>
     {% endfor %}
-    </ul>
-    <!-- Pagination -->
-    <div class="pagination">
-        <span class="page-links">
-            {% if page_obj.has_previous %}
-                <a href="?page=1">&laquo; first</a>
-                <a href="?page={{ page_obj.previous_page_number }}">Попередня</a>
-            {% endif %}
-
-            <span class="current">
-                Сторінка {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-            </span>
-
-            {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">Наступна</a>
-                <a href="?page={{ page_obj.paginator.num_pages }}">Остання &raquo;</a>
-            {% endif %}
-
-            
-        </span>
-
-
-    </div>
+  </ul>
+  {% include "../pagination.html" %}
 {% endblock %}
