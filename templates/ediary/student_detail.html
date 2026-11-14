@@ -3,20 +3,22 @@
 
 {% block content %}
     <h1>Деталі учня</h1>
-    <p>Ім'я: {{ student.full_name }}</p>
-    <p>Клас: {{ student.school_class }}</p>
-    <p>Оцінки:</p>
+    <p1>Ім'я: {{ student.full_name }}</p1>
+    <br>
+    <p1>Клас: {{ student.school_class }}</p1>
+    <br>
+    <p1>Оцінки:</p1>
     <ul>
     {% for grade in student.grades.all %}
         <li>{{ grade.subject.name }}: {{ grade.value }}</li>
     {% endfor %}
     </ul>
     <!-- Кнопка Редактировать -->
-    <a href="{% url 'student_update' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+    <a href="{% url 'student_update' student.pk %}" class="btn btn-green theme-inverse rounded-pill px-1 text-lg">
         Редагувати  
     </a>
     <!-- Кнопка Удалить -->
-    <a href="{% url 'student_delete' student.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+    <a href="{% url 'student_delete' student.pk %}" class="btn btn-orange theme-inverse rounded-pill px-1 text-lg">
         Видалити    
     </a>
 {% endblock %}

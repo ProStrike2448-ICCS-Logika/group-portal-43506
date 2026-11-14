@@ -1,12 +1,15 @@
 {% extends "../base.html" %}
 {% load static %}
-<!-- delete grade-->
+
 
 {% block content %}
     <h1>Видалити оцінку</h1>
+    <div class="django-form-container">
     <p>Чи ви впевнені, що хочете видалити оцінку для {{ grade.student }}: {{ grade.value }} ({{ grade.date }})?</p>
     <form method="post">
         {% csrf_token %}
-        <button class="btn-solid theme-inverse px-6" type="submit">Підтвердити видалення</button>
+        {{ form.as_p }}
+        <button class="btn btn-orange theme-inverse px-6" type="submit">Підтвердити видалення</button>
     </form>
+    </div>
 {% endblock %}

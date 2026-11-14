@@ -10,12 +10,12 @@
             <span>{{ grade.student }}: {{ grade.value }} ({{ grade.date }})</span>
             
             <!-- Кнопка Редактировать -->
-            <a href="{% url 'grade_update' grade.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+            <a href="{% url 'grade_update' grade.pk %}" class="btn btn-green theme-inverse rounded-pill px-2 ">
                 Редагувати
             </a>
             
             <!-- Кнопка Удалить -->
-            <a href="{% url 'grade_delete' grade.pk %}" class="btn-solid theme-inverse rounded-pill px-1 text-xs">
+            <a href="{% url 'grade_delete' grade.pk %}" class="btn btn-orange theme-inverse rounded-pill px-1 ">
                 Видалити
             </a>
         </li>
