@@ -1,5 +1,6 @@
 :root {
     --bs-body-font-family: "Balsamiq Sans", sans-serif;
+    --primary-color: #18171c;
 }
 p {
     color: #000;
@@ -46,6 +47,12 @@ p {
     background-color: #d96c00;
     box-shadow: 0 4px 12px rgba(245, 124, 0, 0.4);
   }
+
+/* ===== Щоб беграунд колір став новим ===== */
+
+body {
+  background-color: var(--primary-color);
+}
 
 
 /* ===== Контейнер форми ===== */
