@@ -2,6 +2,8 @@ from django.urls import path
 
 from . import views
 
-urlpatterns = [
+app_name = "survey"
 
+urlpatterns = [
+    path("", views.survey_list, name="survey_list"),
 ]
