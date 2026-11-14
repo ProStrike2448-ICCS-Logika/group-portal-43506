@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, DeleteView
+from django.views.generic import ListView, CreateView, DeleteView, DetailView
 from .models import Announcement
 
 
@@ -28,5 +28,20 @@ class AnnouncementDeleteView(AdminRequiredMixin, DeleteView):
     success_url = reverse_lazy('announcement_list')
     
     
-
+class AnnouncementDetailView(DetailView):
+    model = Announcement
+    template_name = 'announcements/announcement_detail.html'
+    context_object_name = 'announcement'
+    
+    def get_queryset(self):
+        return Announcement.objects.filter(id=self.kwargs['pk'])
+    
+class AnnouncementUpdateView(AdminRequiredMixin, CreateView):
+    model = Announcement
+    fields = ['title', 'content']
+    template_name = 'announcements/announcement_form_update.html'
+    success_url = reverse_lazy('announcement_list')
+    
+    context_object_name = 'announcement'
+    
 

@@ -1,0 +1,12 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Confirm Delete Announcement</h1>
+    <p>Are you sure you want to delete the announcement "{{ announcement.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-orange theme-inverse px-6" type="submit">Yes, Delete</button>
+        <a href="{% url 'announcement_list' %}" class="btn btn-green theme-inverse px-6">Cancel</a>
+    </form>
+{% endblock %}

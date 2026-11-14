@@ -1,0 +1,25 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block content %}
+    <article class="announcement-detail">
+        <h1>{{ announcement.title }}</h1>
+        
+        <div class="announcement-meta">
+            <small class="text-muted">
+                Опубліковано: {{ announcement.created_at|date:"d.m.Y H:i" }}
+                {% if announcement.updated_at != announcement.created_at %}
+                    | Оновлено: {{ announcement.updated_at|date:"d.m.Y H:i" }}
+                {% endif %}
+            </small>
+        </div>
+
+        
+
+        <div class="mt-4">
+            <a href="{% url 'announcement_list' %}" class="btn btn-secondary">← Назад до списку</a>
+            <a href="{% url 'announcement_update' announcement.id %}" class="btn btn-green">Обновити</a>
+            <a href="{% url 'announcement_delete' announcement.id %}" class="btn btn-orange">Видалити</a>
+        </div>
+    </article>
+{% endblock %}
