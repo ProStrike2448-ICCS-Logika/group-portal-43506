@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, DeleteView, DetailView
+from django.views.generic import ListView, CreateView, DeleteView, DetailView, UpdateView
 from .models import Announcement
 
 
@@ -37,7 +37,7 @@ class AnnouncementDetailView(DetailView):
     def get_queryset(self):
         return Announcement.objects.filter(id=self.kwargs['pk'])
     
-class AnnouncementUpdateView(AdminRequiredMixin, CreateView):
+class AnnouncementUpdateView(AdminRequiredMixin, UpdateView):
     model = Announcement
     fields = ['title', 'content']
     template_name = 'announcements/announcement_form_update.html'
