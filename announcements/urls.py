@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 
+
 urlpatterns = [
     path('announcements/', views.AnnouncementListView.as_view(), name='announcement_list'),
     path('announcements/add/', views.AnnouncementCreateView.as_view(), name='announcement_add'),

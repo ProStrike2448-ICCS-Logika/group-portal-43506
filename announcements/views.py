@@ -19,7 +19,8 @@ class AnnouncementCreateView(AdminRequiredMixin, CreateView):
     model = Announcement
     fields = ['title', 'content']
     template_name = 'announcements/announcement_form.html'
-    success_url = reverse_lazy('announcement_list')
+    def get_success_url(self):
+        return reverse_lazy('announcement_list')
 
 
 class AnnouncementDeleteView(AdminRequiredMixin, DeleteView):
@@ -40,8 +41,9 @@ class AnnouncementUpdateView(AdminRequiredMixin, CreateView):
     model = Announcement
     fields = ['title', 'content']
     template_name = 'announcements/announcement_form_update.html'
-    success_url = reverse_lazy('announcement_list')
+    def get_success_url(self):
+        return reverse_lazy('announcement_list')
     
     context_object_name = 'announcement'
-    
 
+    

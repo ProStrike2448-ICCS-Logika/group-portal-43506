@@ -6,6 +6,7 @@
         <h1>{{ announcement.title }}</h1>
         
         <div class="announcement-meta">
+            <p>Деталі: {{announcement.content}}</p>
             <small class="text-muted">
                 Опубліковано: {{ announcement.created_at|date:"d.m.Y H:i" }}
                 {% if announcement.updated_at != announcement.created_at %}
