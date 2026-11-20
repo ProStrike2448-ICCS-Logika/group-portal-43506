@@ -1,11 +1,13 @@
-{% extends '../base.html' %}
+{% extends "../base.html" %}
 {% load static %}
-
+{% block css %}
+  <link href="{% static "css/announcements.css" %}" rel="stylesheet" />
+{% endblock css %}
 {% block content %}
-    <h1>Create Announcement</h1>
-    <form method="post" class="announcement-form">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button class="btn btn-green theme-inverse px-6" type="submit">Create Announcement</button>
-    </form>
+  <h1>Create Announcement</h1>
+  <form method="post" class="announcement-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-green theme-inverse px-6" type="submit">Create Announcement</button>
+  </form>
 {% endblock %}

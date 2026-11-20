@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2>{{ event.title }}</h2>
+                <p class="text-muted small mb-4">From {{ event.start_time }} to {{ event.end_time }}</p>
+                <hr>
+                <p class="fs-5 text-secondary">{{ event.description }}</p>
+                
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a href="{% url 'events:list' %}" class="btn btn-secondary">Back to Events</a>
+                    {% if user.is_authenticated and user.profile.role in 'admin,moderator' or user.is_superuser %}
+                    <div>
+                        <a href="{% url 'events:update' event.pk %}" class="btn btn-outline-secondary me-2">Edit</a>
+                        <a href="{% url 'events:delete' event.pk %}" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

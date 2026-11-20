@@ -16,3 +16,4 @@ class MaterialFilterForm(forms.Form):
         label='Тип матеріалу',
         widget=forms.Select(attrs={'class': 'form-select'}),
     )
+    

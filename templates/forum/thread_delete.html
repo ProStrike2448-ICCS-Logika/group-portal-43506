@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Видалення теми{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Видалити тему</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <p>
+                Ти впевнений, що хочеш видалити тему
+                <strong>"{{ object.title }}"</strong>?
+            </p>
+
+            <p class="text-danger">
+                Увага! Усі дописи та коментарі цієї теми також будуть видалені.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Підтвердити видалення
+                </button>
+
+                <a href="{% url 'forum:thread_detail' object.pk %}" class="btn btn-secondary">
+                    Скасувати
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

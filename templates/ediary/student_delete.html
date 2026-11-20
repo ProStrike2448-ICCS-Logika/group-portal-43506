@@ -3,10 +3,12 @@
 
 {% block content %}
     <h1>Видалити студента</h1>
+    <div class="django-form-container">
     <p>Ви впевнені, що хочете видалити студента {{ student.full_name }}?</p>
     <form method="post">
         {% csrf_token %}
         <button type="submit" class="btn-solid theme-inverse px-6">Видалити</button>
         <a href="{% url 'student_detail' student.pk %}" class="btn-outline theme-inverse px-6">Скасувати</a>
     </form>
+    </div>
 {% endblock %}

@@ -1,6 +1,8 @@
-{% extends '../base.html' %}
+{% extends "../base.html" %}
 {% load static %}
-
+{% block css %}
+  <link href="{% static "css/announcements.css" %}" rel="stylesheet" />
+{% endblock css %}
 {% block content %}
     <article class="announcement-detail">
         <h1>{{ announcement.title }}</h1>
@@ -15,12 +17,10 @@
             </small>
         </div>
 
-        
-
-        <div class="mt-4">
-            <a href="{% url 'announcement_list' %}" class="btn btn-secondary">← Назад до списку</a>
-            <a href="{% url 'announcement_update' announcement.id %}" class="btn btn-green">Обновити</a>
-            <a href="{% url 'announcement_delete' announcement.id %}" class="btn btn-orange">Видалити</a>
-        </div>
-    </article>
+    <div class="mt-4">
+      <a href="{% url 'announcement_list' %}" class="btn btn-secondary">← Назад до списку</a>
+      <a href="{% url 'announcement_update' announcement.id %}" class="btn btn-green">Обновити</a>
+      <a href="{% url 'announcement_delete' announcement.id %}" class="btn btn-orange">Видалити</a>
+    </div>
+  </article>
 {% endblock %}

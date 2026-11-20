@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Редагувати матеріал{% endblock title %}
+
+{% block content %}
+<h1>Редагувати навчальний матеріал</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        Зберегти зміни
+    </button>
+
+    <a href="{% url 'materials:material_detail' object.pk %}"
+       class="btn btn-secondary">
+        Скасувати
+    </a>
+</form>
+{% endblock content %}

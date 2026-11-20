@@ -1,20 +1,23 @@
-{% extends '../base.html' %}
+{% extends "../base.html" %}
 {% load static %}
-
+{% block css %}
+  <link href="{% static "css/announcements.css" %}" rel="stylesheet" />
+{% endblock css %}
 {% block content %}
-    <h1>Оголошення</h1>
-    <a href="{% url 'announcement_add'%}" class="btn btn-green theme-inverse px-6">Додати оголошення</a>
-    <div class="announcement-body mt-4">
-            {{ announcement.content|linebreaks }}
-        </div>
-    <ul>
+  <h1>Оголошення</h1>
+  <a href="{% url 'announcement_add' %}"
+     class="btn btn-green theme-inverse px-6">Додати оголошення</a>
+  <div class="announcement-body mt-4">{{ announcement.content|linebreaks }}</div>
+  <ul>
     {% for announcement in announcements %}
-        <li>
-            <span><h2><a href="{% url 'announcement_detail' announcement.id %}">
-                    {{ announcement.title }}
-                </a></h2></span>
-            
-        </li>
+      <li>
+        <span>
+          <h2>
+            <a href="{% url 'announcement_detail' announcement.id %}">{{ announcement.title }}</a>
+          </h2>
+        </span>
+
+      </li>
     {% endfor %}
-    </ul>
+  </ul>
 {% endblock %}
