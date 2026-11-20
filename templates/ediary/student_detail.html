@@ -14,11 +14,11 @@
     {% endfor %}
     </ul>
     <!-- Кнопка Редактировать -->
-    <a href="{% url 'student_update' student.pk %}" class="btn btn-green theme-inverse rounded-pill px-1 text-lg">
+    <a href="{% url 'ediary:student_update' student.pk %}" class="btn btn-green theme-inverse rounded-pill px-1 text-lg">
         Редагувати  
     </a>
     <!-- Кнопка Удалить -->
-    <a href="{% url 'student_delete' student.pk %}" class="btn btn-orange theme-inverse rounded-pill px-1 text-lg">
+    <a href="{% url 'ediary:student_delete' student.pk %}" class="btn btn-orange theme-inverse rounded-pill px-1 text-lg">
         Видалити    
     </a>
 {% endblock %}

@@ -4,6 +4,8 @@ from . import views
 
 
 app_name = 'ediary'
+
+
 urlpatterns = [
     path('', views.EDiaryRedirect.as_view(), name='index'),
     path('grades/<int:pk>/delete/', views.GradeDeleteView.as_view(), name='grade_delete'),

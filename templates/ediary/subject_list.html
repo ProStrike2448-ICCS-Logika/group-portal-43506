@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-  <a class="btn btn-primary" href="{% url "ediary:subject_add" %}">Додати предмет</a>
+  <a class="btn btn-green theme-inverse rounded-pill px-1" href="{% url "ediary:subject_add" %}">Додати предмет</a>
 
   {% for subject in subjects %}
     <li><a href="{% url 'ediary:subject_detail' subject.id %}">{{ subject.name }}</a></li>
