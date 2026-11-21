@@ -1,14 +1,14 @@
 :root {
   --bs-body-font-family: "Balsamiq Sans", sans-serif;
-  --primary-color: #18171c;
+  --primary-color: #808000;
 }
 
 p {
-  color: #000;
+  color: #808000;
 }
 
 h1 {
-  color: #008000;
+  color: #808000;
 }
 
 .btn {
@@ -35,27 +35,6 @@ h1 {
   outline-offset: 2px;
 }
 
-/* Зелёная кнопка */
-.btn-green {
-  background-color: #2e9e4f;
-  border-radius: 8px;
-}
-
-.btn-green:hover {
-  background-color: #258440;
-  box-shadow: 0 4px 12px rgba(46, 158, 79, 0.4);
-}
-
-/* Оранжевая кнопка */
-.btn-orange {
-  background-color: #f57c00;
-  border-radius: 8px;
-}
-
-.btn-orange:hover {
-  background-color: #d96c00;
-  box-shadow: 0 4px 12px rgba(245, 124, 0, 0.4);
-}
 
 /* ===== Щоб беграунд колір став новим ===== */
 
